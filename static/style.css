@@ -1,0 +1,207 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  background-image: url("https://i.pinimg.com/1200x/47/09/c9/4709c965d1be0b09514b8f7da3f5def2.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #333;
+}
+
+/* HEADER */
+header {
+  background-color: #ec7ebe;
+  color: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  padding: 5px 0;
+}
+
+.container {
+  width: 85%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  max-width: 12vw;
+  max-height: 12vh;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+/* MAIN AREA */
+main {
+  flex: 1;
+  text-align: center;
+  padding: 60px 0;
+}
+
+.thetodo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-height: 80vh;
+  padding: 20px;
+ 
+}
+
+.todo-container {
+  backdrop-filter: blur(6px);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  /* background: rgba(255, 255, 255, 0.85); */
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: #ec7ebe;
+}
+
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.todo-form input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 15px;
+  transition: border-color 0.3s ease;
+}
+
+.todo-form input:focus {
+  border-color: #ec7ebe;
+}
+
+.todo-form button {
+  background-color: #ec7ebe;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.todo-form button:hover {
+  background-color: #d85fa9;
+}
+
+/* TABLE SECTION */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;  /* 🔹 fixes responsiveness */
+}
+
+table {
+  backdrop-filter: blur(6px);
+  width: 90%;
+  margin: 30px auto;
+  border-collapse: collapse;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 600px; /* ensures columns don’t shrink too much */
+  /*  background: rgba(255, 255, 255, 0.85); */
+} 
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #ec7ebe;
+  color: white;
+  text-transform: uppercase;
+}
+
+tr:hover {
+  background-color: rgba(236, 126, 190, 0.1);
+}
+
+.update-btn, .delete-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #fff;
+  background-color: #ec7ebe;
+  transition: background-color 0.3s ease;
+  margin: 2px;
+}
+
+.update-btn:hover,
+.delete-btn:hover {
+  background-color: #d85fa9;
+}
+
+/* RESPONSIVE FIX */
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .todo-container {
+    width: 90%;
+  }
+
+  table {
+    font-size: 14px;
+    min-width: 500px;
+  }
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 15px 0;
+  color: #ec7ebe;
+  background-color: white;
+  opacity: 0.8;
+  width: 100%;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: auto;  /* ✅ ensures footer stays at bottom */
+}
+
+.no_todo {
+  text-align: center;
+}

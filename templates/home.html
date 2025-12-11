@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block title%}
+Home
+{% endblock title%}
+{% block body %}
+
+  
+
+  
+
+{% if update==False %}
+    <div class="thetodo">
+    <div class="todo-container">
+    <h1>My Todo List</h1>
+
+    <form class="todo-form" action="/add_todo" method="POST">
+        <!-- Secure hota hai (specially for login, signup, form submissions)
+        Mostly data bhejne ya database me save/update karne ke liye use hota hai -->
+      <input type="text" name="todo title" placeholder="title" required>
+      <input type="text" name="todo description" placeholder="task description" required>
+      <button type="submit">Add Todo</button>
+    </form>
+
+  </div>
+  </div>
+{% else %}
+   <div class="thetodo">
+    <div class="todo-container">
+    <h1>Update Todo</h1>
+
+    <form class="todo-form" action="/update/{{todo.taskNo}}" method="POST">
+        <!-- Secure hota hai (specially for login, signup, form submissions)
+        Mostly data bhejne ya database me save/update karne ke liye use hota hai -->
+      <input type="text" name="todo title" placeholder="title "value={{todo.title}} required>
+      <input type="text" name="todo description" placeholder="task description" value={{todo.desc}} required>
+      <button type="submit" onclick="updateMessage()">Update</button>
+    </form>
+
+  </div>
+  </div>
+{% endif %}
+{% endblock %}
+

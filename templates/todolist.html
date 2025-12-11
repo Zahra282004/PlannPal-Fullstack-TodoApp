@@ -1,0 +1,51 @@
+
+{% extends "layout.html" %}
+
+{% block title%}
+Your Todos
+{% endblock title%}
+
+{% block body %}
+
+     {% if todos|length==0 %}
+        <p class="no_todo">No Todos to display</p>
+          
+        {% else %}
+    <table>
+      <thead>
+        <tr>
+          <th>Task No</th>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Date & Time</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+       
+        <tr>
+          
+        {% for todo in todos %}
+          <td>{{loop.index}}</td>
+<!-- {{ loop.index }} — Jinja ka built-in variable hai jo har iteration me 1, 2, 3... number dega sirf UI mai changes hogi q k primary key har task ki unique hoti to woh kabhi change nhi hogi -->
+          <td>{{todo.title}}</td>
+          <td>{{todo.desc}}</td>
+          <td>{{todo.date_created}}</td>
+          <td>
+            
+          <a href="/update/{{todo.taskNo}}" type="button" class="update-btn"><i class="fa-solid fa-pen-to-square"></i></a>
+          <a href="/delete/{{todo.taskNo}}"type="button" class="delete-btn"><i class="fa-solid fa-trash"></i></a>
+          
+        </td>
+        </tr>
+        {% endfor %}
+         
+      </tbody>
+      </i>
+      
+    </table>
+    {% endif %}
+  </div>
+
+{% endblock %}
+

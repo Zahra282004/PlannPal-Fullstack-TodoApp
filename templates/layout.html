@@ -1,0 +1,60 @@
+<!-- this is basically a layout for all he pages
+for suppose agar hume koi page mai common cheezein rakhni hai so we make a layout -->
+
+<!-- Jinja (ya Jinja2) ek templating engine hai jo Flask ke sath built-in aata hai.
+Ye basically Python aur HTML ko connect karta hai — taake tum dynamic webpages bana sako.
+
+Simple words me:
+HTML me Python likhne ka legal tareeqa = Jinja -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> 
+    {% block title%}
+    {% endblock title%}
+
+  </title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+     
+      <img class='logo' src="{{url_for('static',filename='logo.png')}}">
+      
+      
+      <nav>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/todolist"> Your Todos</a></li>
+        <!-- To url_for('about') me 'about' function ka naam hota hai — -->
+        <!-- Flask isi function ko dhundta hai, URL ko nahi! -->
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  {% block body %}
+
+  {% endblock %}
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 FlaskApp</p>
+  </footer>
+
+</body>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</html>

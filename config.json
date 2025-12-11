@@ -1,0 +1,13 @@
+{
+    
+        "params_url":{
+
+            "local_server":"True",
+            "localdatabase_URI":"sqlite:///todos.db" ,
+            "proddatabase_URI":""
+
+
+    }
+
+ 
+}

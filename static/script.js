@@ -1,0 +1,3 @@
+function updateMessage() {
+    alert("updated!");
+}
